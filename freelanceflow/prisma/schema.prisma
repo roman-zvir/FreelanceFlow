@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String?
+  hourlyRate   Float     @default(45)
+  createdAt    DateTime  @default(now())
+  clients      Client[]
+  invoices     Invoice[]
+  activeTimer  ActiveTimer?
+}
+
+model Client {
+  id        String   @id @default(cuid())
+  name      String
+  email     String?
+  color     String   @default("#f97316")
+  tagline   String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tasks     Task[]
+  invoices  Invoice[]
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model Task {
+  id          String       @id @default(cuid())
+  title       String
+  description String?
+  status      String       @default("TODO")
+  clientId    String
+  client      Client       @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  timeEntries TimeEntry[]
+  activeTimer ActiveTimer?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([clientId])
+}
+
+model TimeEntry {
+  id              String    @id @default(cuid())
+  taskId          String
+  task            Task      @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  startedAt       DateTime
+  endedAt         DateTime?
+  durationMinutes Int?
+
+  @@index([taskId])
+}
+
+model ActiveTimer {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  taskId    String   @unique
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  startedAt DateTime @default(now())
+}
+
+model Invoice {
+  id          String   @id @default(cuid())
+  number      String
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  clientId    String
+  client      Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  hourlyRate  Float
+  totalHours  Float
+  totalAmount Float
+  issuedAt    DateTime @default(now())
+  lineItems   String
+
+  @@index([userId])
+  @@index([clientId])
+}

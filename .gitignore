@@ -1,0 +1,50 @@
+# Python
+.venv/
+.venv-1/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Node / Next.js (freelanceflow)
+freelanceflow/node_modules/
+freelanceflow/.next/
+freelanceflow/out/
+freelanceflow/build/
+freelanceflow/.vercel/
+freelanceflow/*.tsbuildinfo
+freelanceflow/next-env.d.ts
+
+# Secrets & local env
+.env
+.env.*
+!.env.example
+freelanceflow/.env
+freelanceflow/.env.*
+
+# SQLite (local dev DB)
+*.db
+*.db-journal
+
+# Regenerated presentation assets
+presentation_assets/processed/
+
+# Old presentation builds (keep FINAL only)
+FreelanceFlow_Presentation.pptx
+FreelanceFlow_Presentation.pdf
+FreelanceFlow_Presentation_v2.*
+FreelanceFlow_Presentation_v4.*
+
+# IDE / OS
+.codemie/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+
+# Large duplicate docs (source of truth: .md + FINAL)
+Project_Documentation.docx
+Project_Documentation_NEW.docx
+Project_Documentation_v3.docx
+Project_Documentation.pdf
